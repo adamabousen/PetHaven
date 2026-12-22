@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PawHaven — Dog Adoption, Breeds &amp; Care</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    }
+    .dog-card {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .dog-card:hover {
+      transform: translateY(-4px);
+    }
+  </style>
+</head>
+<body class="bg-stone-50 text-stone-900 dark:bg-stone-950 dark:text-stone-100 antialiased transition-colors duration-200">
+
+  <!-- Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-white/90 dark:bg-stone-900/90 backdrop-blur border-b border-stone-200 dark:border-stone-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-2.5 font-extrabold text-xl tracking-tight">
+        <span class="w-9 h-9 rounded-xl bg-amber-500 text-white flex items-center justify-center shadow-sm">
+          <!-- Inline SVG Paw Icon -->
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <circle cx="7" cy="9" r="2.1" />
+            <circle cx="11" cy="6.2" r="2.1" />
+            <circle cx="15.5" cy="7.2" r="2.1" />
+            <circle cx="18" cy="11" r="2" />
+            <path d="M12.5 11.5c-3.1 0-5.5 2.4-5.5 5 0 2 1.5 3 3.2 3 .9 0 1.6-.4 2.3-.4s1.4.4 2.3.4c1.7 0 3.2-1 3.2-3 0-2.6-2.4-5-5.5-5z" />
+          </svg>
+        </span>
+        <span>Paw<span class="text-amber-600 dark:text-amber-400">Haven</span></span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-stone-600 dark:text-stone-300">
+        <a href="#adopt" class="hover:text-amber-600 dark:hover:text-amber-400 transition">Adopt</a>
+        <a href="#breeds" class="hover:text-amber-600 dark:hover:text-amber-400 transition">Breeds</a>
+        <a href="#care" class="hover:text-amber-600 dark:hover:text-amber-400 transition">Care Guide</a>
+        <a href="#faq" class="hover:text-amber-600 dark:hover:text-amber-400 transition">FAQ</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button
+          id="theme-toggle"
+          type="button"
+          aria-label="Toggle light/dark mode"
+          class="p-2.5 rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 hover:bg-stone-100 dark:hover:bg-stone-700 transition"
+        >
+          <span class="dark:hidden">🌙</span>
+          <span class="hidden dark:inline">☀️</span>
+        </button>
+        <button
+          id="favorites-btn"
+          type="button"
+          class="px-3.5 py-2 rounded-xl border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-800 text-sm font-semibold flex items-center gap-1.5 hover:border-amber-500 transition"
+        >
+          <span>❤️</span>
+          <span id="fav-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="top" class="relative overflow-hidden">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-20 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+      <div>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300 text-xs font-bold uppercase tracking-wider mb-5">
+          <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+          Happy Tails Start Here
+        </div>
+        <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight leading-tight text-stone-900 dark:text-white">
+          Find your new <span class="text-amber-600 dark:text-amber-400">best friend</span> today.
+        </h1>
+        <p class="mt-4 text-base sm:text-lg text-stone-600 dark:text-stone-400 leading-relaxed max-w-xl">
+          Discover loving dogs waiting for a forever home, explore popular breeds, and learn simple everyday tips to keep your pup healthy, active, and happy.
+        </p>
+
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a
+            href="#adopt"
+            class="px-6 py-3.5 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-semibold text-sm sm:text-base shadow-sm transition"
+          >
+            Meet Adoptable Dogs
+          </a>
+          <a
+            href="#care"
+            class="px-6 py-3.5 rounded-2xl bg-white dark:bg-stone-900 border border-stone-300 dark:border-stone-700 hover:border-amber-500 font-semibold text-sm sm:text-base transition"
+          >
+            Read Care Guide
+          </a>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="mt-10 grid grid-cols-3 gap-4 max-w-md">
+          <div class="p-3 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800">
+            <div class="text-xl sm:text-2xl font-extrabold text-amber-600 dark:text-amber-400">120+</div>
+            <div class="text-xs text-stone-500 dark:text-stone-400 font-medium">Dogs Adopted</div>
+          </div>
+          <div class="p-3 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800">
+            <div class="text-xl sm:text-2xl font-extrabold text-amber-600 dark:text-amber-400">40+</div>
+            <div class="text-xs text-stone-500 dark:text-stone-400 font-medium">Vet Partners</div>
+          </div>
+          <div class="p-3 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800">
+            <div class="text-xl sm:text-2xl font-extrabold text-amber-600 dark:text-amber-400">100%</div>
+            <div class="text-xs text-stone-500 dark:text-stone-400 font-medium">Vaccinated</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Visual -->
+      <div class="relative">
+        <div class="aspect-[4/3] rounded-3xl overflow-hidden shadow-xl border border-stone-200 dark:border-stone-800 bg-amber-100 dark:bg-stone-800">
+          <img
+            src="https://placehold.co/800x600/f59e0b/ffffff?text=Happy+Golden+Retriever"
+            alt="Happy smiling dog ready for adoption"
+            onerror="this.onerror=null;this.src='https://placehold.co/800x600/78350f/ffffff?text=PawHaven+Dogs';"
+            class="w-full h-full object-cover"
+          />
+        </div>
+        <div class="mt-4 sm:mt-0 sm:absolute sm:-bottom-5 sm:-left-5 bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-2xl p-4 shadow-lg flex items-center gap-3">
+          <span class="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 flex items-center justify-center text-lg">✓</span>
+          <div>
+            <div class="text-sm font-bold">Health Checked</div>
+            <div class="text-xs text-stone-500 dark:text-stone-400">Microchipped &amp; ready for home</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Adoptable Dogs Section -->
+  <section id="adopt" class="py-16 bg-white dark:bg-stone-900/50 border-y border-stone-200 dark:border-stone-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <h2 class="text-3xl font-extrabold tracking-tight">Adoptable Dogs</h2>
+          <p class="text-stone-600 dark:text-stone-400 mt-1">Filter by size or save your favorites to inquire later.</p>
+        </div>
+
+        <!-- Filter Buttons -->
+        <div id="filter-bar" class="flex flex-wrap gap-2" role="tablist" aria-label="Filter dogs by size">
+          <button type="button" data-filter="All" class="filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-amber-500 text-white shadow-sm transition">All</button>
+          <button type="button" data-filter="Small" class="filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300 hover:bg-stone-200 dark:hover:bg-stone-700 transition">Small</button>
+          <button type="button" data-filter="Medium" class="filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300 hover:bg-stone-200 dark:hover:bg-stone-700 transition">Medium</button>
+          <button type="button" data-filter="Large" class="filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300 hover:bg-stone-200 dark:hover:bg-stone-700 transition">Large</button>
+        </div>
+      </div>
+
+      <!-- Dog Cards Grid -->
+      <div id="dogs-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated by JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Popular Breeds Section -->
+  <section id="breeds" class="py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="mb-8">
+        <h2 class="text-3xl font-extrabold tracking-tight">Popular Dog Breeds</h2>
+        <p class="text-stone-600 dark:text-stone-400 mt-1">A quick look at energy levels, grooming, and temperament.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="p-5 rounded-3xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 shadow-sm">
+          <div class="text-3xl mb-3">🦮</div>
+          <h3 class="font-bold text-lg">Golden Retriever</h3>
+          <p class="text-sm text-stone-600 dark:text-stone-400 mt-1">Friendly, gentle, and eager to please. Great family companion.</p>
+          <div class="mt-4 text-xs font-semibold text-amber-600 dark:text-amber-400">Energy: High • Grooming: Regular</div>
+        </div>
+        <div class="p-5 rounded-3xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 shadow-sm">
+          <div class="text-3xl mb-3">🐕</div>
+          <h3 class="font-bold text-lg">French Bulldog</h3>
+          <p class="text-sm text-stone-600 dark:text-stone-400 mt-1">Compact, calm, and adaptable. Ideal for apartment living.</p>
+          <div class="mt-4 text-xs font-semibold text-amber-600 dark:text-amber-400">Energy: Low • Grooming: Minimal</div>
+        </div>
+        <div class="p-5 rounded-3xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 shadow-sm">
+          <div class="text-3xl mb-3">🐩</div>
+          <h3 class="font-bold text-lg">Poodle</h3>
+          <p class="text-sm text-stone-600 dark:text-stone-400 mt-1">Highly intelligent, low-shedding, and very easy to train.</p>
+          <div class="mt-4 text-xs font-semibold text-amber-600 dark:text-amber-400">Energy: High • Grooming: High</div>
+        </div>
+        <div class="p-5 rounded-3xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 shadow-sm">
+          <div class="text-3xl mb-3">🐶</div>
+          <h3 class="font-bold text-lg">Beagle</h3>
+          <p class="text-sm text-stone-600 dark:text-stone-400 mt-1">Curious, playful, and social with a fantastic sense of smell.</p>
+          <div class="mt-4 text-xs font-semibold text-amber-600 dark:text-amber-400">Energy: Medium-High • Grooming: Easy</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Care Guide Section -->
+  <section id="care" class="py-16 bg-amber-50/70 dark:bg-stone-900/60 border-y border-stone-200 dark:border-stone-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="mb-8">
+        <h2 class="text-3xl font-extrabold tracking-tight">Essential Dog Care Guide</h2>
+        <p class="text-stone-600 dark:text-stone-400 mt-1">Four simple habits for a long, healthy life together.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="p-6 rounded-3xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 flex gap-4">
+          <div class="w-12 h-12 shrink-0 rounded-2xl bg-amber-100 dark:bg-amber-500/20 text-amber-700 dark:text-amber-300 flex items-center justify-center text-2xl">🥣</div>
+          <div>
+            <h3 class="font-bold text-lg">Balanced Nutrition</h3>
+            <p class="text-sm text-stone-600 dark:text-stone-400 mt-1">Feed age-appropriate food with clean, fresh water always available. Keep treats under 10% of daily calories.</p>
+          </div>
+        </div>
+        <div class="p-6 rounded-3xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 flex gap-4">
+          <div class="w-12 h-12 shrink-0 rounded-2xl bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 flex items-center justify-center text-2xl">🎾</div>
+          <div>
+            <h3 class="font-bold text-lg">Daily Exercise</h3>
+            <p class="text-sm text-stone-600 dark:text-stone-400 mt-1">Most dogs thrive on at least 30–60 minutes of walking, sniffing, and play every single day.</p>
+          </div>
+        </div>
+        <div class="p-6 rounded-3xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 flex gap-4">
+          <div class="w-12 h-12 shrink-0 rounded-2xl bg-sky-100 dark:bg-sky-500/20 text-sky-700 dark:text-sky-300 flex items-center justify-center text-2xl">🩺</div>
+          <div>
+            <h3 class="font-bold text-lg">Regular Vet Visits</h3>
+            <p class="text-sm text-stone-600 dark:text-stone-400 mt-1">Stay current with annual checkups, vaccinations, and flea/tick prevention.</p>
+          </div>
+        </div>
+        <div class="p-6 rounded-3xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 flex gap-4">
+          <div class="w-12 h-12 shrink-0 rounded-2xl bg-violet-100 dark:bg-violet-500/20 text-violet-700 dark:text-violet-300 flex items-center justify-center text-2xl">🎓</div>
+          <div>
+            <h3 class="font-bold text-lg">Positive Training</h3>
+            <p class="text-sm text-stone-600 dark:text-stone-400 mt-1">Reward good behavior with praise and small treats to build trust and good manners.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section id="faq" class="py-16">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6">
+      <h2 class="text-3xl font-extrabold tracking-tight text-center mb-8">Frequently Asked Questions</h2>
+      <div class="space-y-3">
+        <details class="group p-5 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800">
+          <summary class="font-bold cursor-pointer list-none flex items-center justify-between gap-2">
+            <span>How does the adoption process work?</span>
+            <span class="text-amber-500 group-open:rotate-45 transition text-xl leading-none">+</span>
+          </summary>
+          <p class="text-sm text-stone-600 dark:text-stone-400 mt-3">Click “Adopt Me” on any dog’s card to send a quick inquiry. Our team will schedule a friendly meet-and-greet to make sure it’s a great match.</p>
+        </details>
+        <details class="group p-5 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800">
+          <summary class="font-bold cursor-pointer list-none flex items-center justify-between gap-2">
+            <span>Are all dogs vaccinated before adoption?</span>
+            <span class="text-amber-500 group-open:rotate-45 transition text-xl leading-none">+</span>
+          </summary>
+          <p class="text-sm text-stone-600 dark:text-stone-400 mt-3">Yes! Every dog receives a full vet check, core vaccinations, and a microchip before going home.</p>
+        </details>
+        <details class="group p-5 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800">
+          <summary class="font-bold cursor-pointer list-none flex items-center justify-between gap-2">
+            <span>Can I adopt if I live in an apartment?</span>
+            <span class="text-amber-500 group-open:rotate-45 transition text-xl leading-none">+</span>
+          </summary>
+          <p class="text-sm text-stone-600 dark:text-stone-400 mt-3">Absolutely. Use the “Small” or “Medium” filters above to find calmer, apartment-friendly companions.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-stone-500 dark:text-stone-400">
+      <div class="font-semibold text-stone-800 dark:text-stone-200">PawHaven © 2026</div>
+      <div>Made for dog lovers everywhere 🐾</div>
+    </div>
+  </footer>
+
+  <!-- Adoption Inquiry Modal (No alert/confirm) -->
+  <div id="adopt-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-stone-950/60 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="w-full max-w-md rounded-3xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 shadow-2xl p-6">
+      <div class="flex items-start justify-between gap-3 mb-4">
+        <div>
+          <h3 id="modal-title" class="text-xl font-extrabold">Meet Your New Friend</h3>
+          <p id="modal-subtitle" class="text-sm text-stone-500 dark:text-stone-400">Send an adoption inquiry.</p>
+        </div>
+        <button id="modal-close" type="button" aria-label="Close modal" class="p-2 rounded-xl hover:bg-stone-100 dark:hover:bg-stone-800">✕</button>
+      </div>
+
+      <form id="adopt-form" class="space-y-4">
+        <div>
+          <label for="inq-name" class="block text-sm font-semibold mb-1">Your Name</label>
+          <input id="inq-name" type="text" required placeholder="Alex Morgan" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 focus:outline-none focus:ring-2 focus:ring-amber-500" />
+        </div>
+        <div>
+          <label for="inq-email" class="block text-sm font-semibold mb-1">Email Address</label>
+          <input id="inq-email" type="email" required placeholder="alex@example.com" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 focus:outline-none focus:ring-2 focus:ring-amber-500" />
+        </div>
+        <div>
+          <label for="inq-msg" class="block text-sm font-semibold mb-1">Message (Optional)</label>
+          <textarea id="inq-msg" rows="3" placeholder="Tell us a little about your home and schedule..." class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 focus:outline-none focus:ring-2 focus:ring-amber-500"></textarea>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold transition shadow-sm">
+          Send Inquiry
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-5 py-3 rounded-2xl bg-stone-900 dark:bg-amber-500 text-white text-sm font-semibold shadow-xl"></div>
+
+  <script>
+    // Adoptable Dogs Dataset
+    const DOGS = [
+      {
+        id: 1,
+        name: "Buddy",
+        breed: "Golden Retriever",
+        age: "2 yrs",
+        size: "Large",
+        personality: "Gentle, playful, loves fetch",
+        color: "f59e0b"
+      },
+      {
+        id: 2,
+        name: "Milo",
+        breed: "French Bulldog",
+        age: "3 yrs",
+        size: "Small",
+        personality: "Calm, cuddly, apartment-ready",
+        color: "0ea5e9"
+      },
+      {
+        id: 3,
+        name: "Luna",
+        breed: "Border Collie",
+        age: "1.5 yrs",
+        size: "Medium",
+        personality: "Smart, energetic, loves runs",
+        color: "10b981"
+      },
+      {
+        id: 4,
+        name: "Daisy",
+        breed: "Beagle",
+        age: "4 yrs",
+        size: "Medium",
+        personality: "Curious, sweet, good with kids",
+        color: "f97316"
+      },
+      {
+        id: 5,
+        name: "Charlie",
+        breed: "Labrador Mix",
+        age: "3 yrs",
+        size: "Large",
+        personality: "Loyal, friendly, water lover",
+        color: "8b5cf6"
+      },
+      {
+        id: 6,
+        name: "Coco",
+        breed: "Toy Poodle",
+        age: "1 yr",
+        size: "Small",
+        personality: "Cheerful, low-shedding, bright",
+        color: "ec4899"
+      }
+    ];
+
+    let activeFilter = "All";
+    let showFavsOnly = false;
+    let favorites = new Set();
+    let selectedDogName = "";
+
+    const grid = document.getElementById("dogs-grid");
+    const favCountEl = document.getElementById("fav-count");
+    const toastEl = document.getElementById("toast");
+    const modal = document.getElementById("adopt-modal");
+
+    // Show non-blocking toast message
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.remove("hidden");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => {
+        toastEl.classList.add("hidden");
+      }, 2800);
+    }
+
+    // Render dog cards based on active filter
+    function renderDogs() {
+      const list = DOGS.filter((dog) => {
+        const matchesSize = activeFilter === "All" || dog.size === activeFilter;
+        const matchesFav = !showFavsOnly || favorites.has(dog.id);
+        return matchesSize && matchesFav;
+      });
+
+      favCountEl.textContent = favorites.size;
+      grid.innerHTML = "";
+
+      if (list.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full text-center py-12 px-4 rounded-3xl border border-dashed border-stone-300 dark:border-stone-700">
+            <p class="text-lg font-bold">No dogs match this filter yet.</p>
+            <p class="text-sm text-stone-500 dark:text-stone-400 mt-1">Try switching back to All dogs.</p>
+          </div>
+        `;
+        return;
+      }
+
+      list.forEach((dog) => {
+        const isFav = favorites.has(dog.id);
+        const card = document.createElement("article");
+        card.className = "dog-card rounded-3xl overflow-hidden bg-stone-50 dark:bg-stone-900 border border-stone-200 dark:border-stone-800 shadow-sm flex flex-col";
+        card.innerHTML = `
+          <div class="relative aspect-[4/3] bg-stone-200 dark:bg-stone-800">
+            <img
+              src="https://placehold.co/600x450/${dog.color}/ffffff?text=${encodeURIComponent(dog.name + ' - ' + dog.breed)}"
+              alt="${dog.name} the ${dog.breed}"
+              onerror="this.onerror=null;this.src='https://placehold.co/600x450/57534e/ffffff?text=Dog';"
+              class="w-full h-full object-cover"
+            />
+            <button
+              type="button"
+              data-fav="${dog.id}"
+              aria-label="Save ${dog.name} to favorites"
+              class="absolute top-3 right-3 w-10 h-10 rounded-full bg-white/90 dark:bg-stone-900/90 flex items-center justify-center shadow hover:scale-105 transition"
+            >
+              ${isFav ? "❤️" : "🤍"}
+            </button>
+            <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-full text-xs font-bold bg-white/90 dark:bg-stone-900/90 text-stone-800 dark:text-stone-100">
+              ${dog.size} • ${dog.age}
+            </span>
+          </div>
+          <div class="p-5 flex flex-col flex-1">
+            <h3 class="text-xl font-extrabold">${dog.name}</h3>
+            <p class="text-sm font-medium text-amber-600 dark:text-amber-400">${dog.breed}</p>
+            <p class="text-sm text-stone-600 dark:text-stone-400 mt-2 flex-1">${dog.personality}</p>
+            <button
+              type="button"
+              data-adopt="${dog.name}"
+              class="mt-4 w-full py-2.5 rounded-xl bg-stone-900 dark:bg-amber-500 text-white font-semibold text-sm hover:opacity-90 transition"
+            >
+              Adopt ${dog.name}
+            </button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      // Attach card events
+      grid.querySelectorAll("[data-fav]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = Number(btn.dataset.fav);
+          if (favorites.has(id)) {
+            favorites.delete(id);
+            showToast("Removed from favorites");
+          } else {
+            favorites.add(id);
+            showToast("Saved to favorites!");
+          }
+          renderDogs();
+        });
+      });
+
+      grid.querySelectorAll("[data-adopt]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedDogName = btn.dataset.adopt;
+          document.getElementById("modal-title").textContent = `Adopt ${selectedDogName}`;
+          document.getElementById("modal-subtitle").textContent = `Send an inquiry to meet ${selectedDogName}.`;
+          modal.classList.remove("hidden");
+          modal.classList.add("flex");
+        });
+      });
+    }
+
+    // Filter buttons
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        showFavsOnly = false;
+        activeFilter = btn.dataset.filter;
+        document.querySelectorAll(".filter-btn").forEach((b) => {
+          const active = b === btn;
+          b.className = active
+            ? "filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-amber-500 text-white shadow-sm transition"
+            : "filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300 hover:bg-stone-200 dark:hover:bg-stone-700 transition";
+        });
+        renderDogs();
+      });
+    });
+
+    // Favorites filter toggle
+    document.getElementById("favorites-btn").addEventListener("click", () => {
+      showFavsOnly = !showFavsOnly;
+      document.getElementById("adopt").scrollIntoView({ behavior: "smooth" });
+      showToast(showFavsOnly ? "Showing saved favorites" : "Showing all dogs");
+      renderDogs();
+    });
+
+    // Modal close & submit
+    function closeModal() {
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+    document.getElementById("modal-close").addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    document.getElementById("adopt-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("inq-name").value.trim();
+      closeModal();
+      e.target.reset();
+      showToast(`Thanks, ${name}! Inquiry sent for ${selectedDogName}.`);
+    });
+
+    // Theme toggle
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+      document.documentElement.classList.toggle("dark");
+    });
+
+    // Initial render
+    renderDogs();
+  </script>
+</body>
+</html>
